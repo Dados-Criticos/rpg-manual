@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RPG Manual: um jeito de jogar | Manifesto</title>
-<meta name="description" content="Um convite para jogar RPG de mesa com atenção, silêncio e imperfeição. Nove axiomas inspirados no wabi-sabi.">
+<title>RPG Manual: um jeito de jogar | Dados Críticos</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta name="description" content="Um convite para jogar RPG de mesa com atenção, silêncio e imperfeição. Nove ideias inspiradas no wabi-sabi.">
 <meta property="og:title" content="RPG Manual: um jeito de jogar">
 <meta property="og:description" content="Jogue devagar. Jogue imperfeito. Jogue presente.">
 <meta property="og:type" content="article">
@@ -50,7 +51,17 @@
     opacity: var(--grain);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .32 0 0 0 0 .24 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  .enso { width: 46px; height: 46px; color: var(--accent); opacity: .85; display: block; margin-bottom: 1.1rem; }
+  .brand { display:flex; align-items:center; gap:1rem; margin-bottom:1.1rem; }
+  .brand img { width:64px; height:auto; display:block; border-radius:6px; }
+  .brand a { display:block; line-height:0; }
+  .links { margin-top:.8rem; font-size:.95rem; color:var(--muted); }
+  .links a { color:var(--accent); }
+  .principal { border:1px solid var(--line); border-left:4px solid var(--accent); background:var(--card); padding:.9rem 1.1rem; border-radius:6px; margin:1.1rem 0; }
+  .principal .tag { font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:0 0 .3rem; }
+  .principal p { margin:.3rem 0; }
+  .disclosure { color:var(--muted); font-size:.85rem; margin-top:1rem; }
+  footer .logo { width:44px; height:auto; display:block; margin:0 auto .6rem; opacity:.9; }
+  .enso { width: 64px; height: 64px; margin-bottom:0; color: var(--accent); opacity: .85; display: block; }
   .gold-line { height: 1px; border: 0; margin: 2rem 0 0; background: linear-gradient(90deg, transparent 0, var(--gold) 12%, transparent 13%, transparent 30%, var(--gold) 31%, var(--gold) 58%, transparent 59%, transparent 71%, var(--gold) 72%, transparent 100%); opacity: .75; }
   .subtitle { color: var(--moss); letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; margin: -.4rem 0 1.2rem; }
   html { scroll-behavior: smooth; }
@@ -121,23 +132,27 @@
 <main>
 
 <header>
-  <svg class="enso" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-    <path d="M47 11.5 C38 5.5 22.5 6.5 14.5 16.5 C7 26.5 8.5 43 19.5 50.5 C30 57.5 46.5 56.5 54 45.5 C58.5 39 59 31 56.5 24" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
-    <path d="M47 11.5 C39.5 7 28 7.2 20 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+  <div class="brand">
+  <svg class="enso" viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44.2 11.6 L55.2 18.3 L54.6 45.6 L32.4 58.9 L9.2 46.1 L9.6 18.4 L32.1 5.6 L38.4 8.9" stroke-width="3.4"/>
+    <g stroke-width="1.7" opacity=".7"><path d="M32 19.6 L45.6 42 L18.8 41.6 Z"/><path d="M32 19.6 L32.1 5.9"/><path d="M32 19.6 L9.8 18.6"/><path d="M32 19.6 L54.8 18.6"/><path d="M45.6 42 L54.8 45.4"/><path d="M45.6 42 L54.8 18.8"/><path d="M45.6 42 L32.4 58.5"/><path d="M18.8 41.6 L9.4 45.8"/><path d="M18.8 41.6 L32.4 58.5"/><path d="M18.8 41.6 L9.8 18.8"/></g>
   </svg>
-  <p class="kicker">Dados Críticos · Manifesto</p>
+  <a href="https://linktr.ee/dadoscriticos" rel="noopener" target="_blank" aria-label="Dados Críticos no Linktree"><img src="assets/logo-dados-criticos.png" alt="Logo do canal Dados Críticos" width="64" height="63"></a>
+  </div>
+  <p class="kicker">Dados Críticos · uma sugestão de mesa</p>
   <h1>RPG Manual</h1>
   <p class="subtitle">um jeito de jogar</p>
   <p class="lede">Jogue devagar. Jogue imperfeito. Jogue presente.</p>
+  <p class="links">Um convite do canal <a href="https://linktr.ee/dadoscriticos" rel="noopener" target="_blank">Dados Críticos</a> · <a href="https://linktr.ee/dadoscriticos" rel="noopener" target="_blank">linktr.ee/dadoscriticos</a></p>
   <nav class="toc" aria-label="Seções">
     <ul>
       <li><a href="#preambulo">Preâmbulo</a></li>
       <li><a href="#fundamentos">Fundamentos</a></li>
-      <li><a href="#referencial">Referencial teórico</a></li>
-      <li><a href="#axiomas">Os nove axiomas</a></li>
+      <li><a href="#referencial">De onde vem a ideia</a></li>
+      <li><a href="#axiomas">Nove ideias-guia</a></li>
       <li><a href="#mesa">Da teoria à mesa</a></li>
-      <li><a href="#riscos">Riscos e tensões</a></li>
-      <li><a href="#referencias">Referências</a></li>
+      <li><a href="#riscos">Cuidados</a></li>
+      <li><a href="#referencias">Para ler mais</a></li>
       <li><a href="#comentarios">Comentários</a></li>
     </ul>
   </nav>
@@ -146,13 +161,13 @@
 
 <section id="preambulo">
   <h2>Preâmbulo</h2>
-  <p><strong>Este manifesto propõe jogar RPG de mesa como quem serve chá: com atenção, sem pressa e aceitando que nada sai perfeito.</strong> Ele usa o wabi-sabi, a sensibilidade japonesa que enxerga beleza no imperfeito, no impermanente e no incompleto, como lente para repensar o ritmo da mesa.</p>
+  <p><strong>Esta é uma sugestão: jogar RPG de mesa como quem serve chá: com atenção, sem pressa e aceitando que nada sai perfeito.</strong> Ela usa o wabi-sabi, a sensibilidade japonesa que enxerga beleza no imperfeito, no impermanente e no incompleto, como lente para repensar o ritmo da mesa.</p>
   <p>A maior parte do design de RPG trata o tempo como recurso escasso. Corta a cena que não avança, apressa o que não é combate e chama de "barriga" o momento em que nada acontece. É uma resposta razoável a sessões curtas e vidas cheias. Mas também espelha o mundo de fora, onde tudo precisa render, e o jogo vira mais um lugar de desempenho.</p>
   <p>O convite aqui é o contrário: tratar o silêncio, a espera e o cotidiano como parte do jogo, não como intervalo entre as partes boas. É algo próximo de mindfulness, sem o peso de uma técnica: atenção ao que acontece agora, na mesa e na ficção.</p>
   <h3>Por que “Manual”</h3>
   <p><strong>“Manual” aqui é o oposto de piloto automático: fazer com as mãos, com intenção, devagar.</strong> O nome diz o jeito de jogar sem depender de um termo estrangeiro, e o wabi-sabi continua como fonte de inspiração. Também não sugere que outros jeitos de jogar sejam “automáticos” ou piores: é só um convite a jogar com mais atenção.</p>
 
-  <h3>O que este manifesto não é</h3>
+  <h3>O que isto não é</h3>
   <ul>
     <li><strong>Não é um sistema de regras.</strong> É uma postura que cabe sobre qualquer sistema, de um jogo narrativo leve a um de masmorras.</li>
     <li><strong>Não pede tédio.</strong> Pausa tem forma e propósito. Vazio sem intenção é só demora.</li>
@@ -165,6 +180,7 @@
   <h2>Fundamentos: o que é wabi-sabi</h2>
   <p><strong>Wabi-sabi é uma sensibilidade estética e existencial japonesa que encontra beleza no que é imperfeito, impermanente e incompleto.</strong> Foi assim que Leonard Koren a resumiu em 1994, no livro que a apresentou ao público ocidental. Ele mesmo nota que quase ninguém, no Japão, consegue defini-la em palavras.</p>
   <p>Os dois termos têm origens distintas. <em>Wabi</em> aponta para a solidão e a carência, que a cultura do chá transformou em virtude: a simplicidade modesta, o prazer de pouco. <em>Sabi</em> remete ao que envelhece e se desgasta, a pátina que só o tempo dá. Os dois ganharam corpo na cerimônia do chá e no zen, com mestres como Sen no Rikyū (século XVI). Koren lista como traços materiais a irregularidade, a intimidade, a modéstia, a simplicidade e os sinais de processos naturais.</p>
+  <div class="principal"><p class="tag">Leitura principal</p><p><a href="https://www.amazon.com.br/dp/8546501556?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><strong><em>Wabi Sabi</em>, de Beth Kempton</strong></a> (Editora BestSeller, 2018). A autora é mestra em língua japonesa e viveu cerca de vinte anos no Japão; o livro apresenta o wabi-sabi como guia para a vida contemporânea, com raízes no zen e na filosofia do chá. É a porta de entrada que recomendamos para este texto.</p></div>
   <h3>Conceitos irmãos</h3>
   <p>O wabi-sabi vive cercado de ideias vizinhas. Cada uma delas já sugere uma prática de mesa.</p>
   <div class="table-wrap">
@@ -181,19 +197,19 @@
   </table>
   </div>
   <p>O <em>ichi-go ichi-e</em> vem da tradição do chá de Rikyū, registrada por seu discípulo Yamanoue Sōji, e a forma de quatro caracteres que usamos hoje se fixou no século XIX, com Ii Naosuke. O <em>mono no aware</em> foi formulado pelo estudioso Motoori Norinaga, no século XVIII.</p>
-  <p>Uma ressalva: o wabi-sabi resiste a definições e tem raízes religiosas e culturais que este texto não esgota. Aqui ele é usado como lente de design, não como doutrina.</p>
+  <p>Uma ressalva: o wabi-sabi resiste a definições e tem raízes religiosas e culturais que este texto não esgota. Aqui ele é usado como lente de design, não como doutrina. Para ir além, comece pelo livro de Beth Kempton indicado acima.</p>
 </section>
 
 <section id="referencial">
-  <h2>Referencial teórico</h2>
-  <p><strong>A proposta se apoia em quatro frentes: a crítica da aceleração, a prática da atenção, a teoria do jogo e os antecedentes no design de RPG.</strong> As pontes entre esses autores e o RPG são interpretação deste manifesto, não afirmações deles.</p>
+  <h2>De onde vem a ideia</h2>
+  <p><strong>A proposta se apoia em quatro frentes: a crítica da aceleração, a prática da atenção, a teoria do jogo e os antecedentes no design de RPG.</strong> As pontes entre esses autores e o RPG são interpretação nossa, não afirmações deles.</p>
 
   <h3>1. A aceleração e o que ela custa</h3>
   <p>O sociólogo alemão Hartmut Rosa descreve três acelerações que se alimentam: a técnica (transporte, comunicação, produção), a da mudança social e a do ritmo de vida. O paradoxo é que a tecnologia deveria nos dar tempo livre e, ainda assim, o tempo parece escorrer mais rápido. Em <em>Ressonância</em> (2016), ele propõe o contrapeso: uma relação com o mundo em que algo nos toca e nos responde. Ressonância não se produz sob demanda e precisa de tempo. Para o RPG, a pergunta é simples: a mesa é um dos poucos lugares em que um grupo ainda pode dar esse tempo uns aos outros.</p>
   <p>O filósofo Byung-Chul Han chega a um diagnóstico próximo em <em>A Sociedade do Cansaço</em> (2010): vivemos sob o imperativo do desempenho e nos exploramos a nós mesmos. Em <em>O Aroma do Tempo</em>, ele defende a demora como forma de contemplação. Carl Honoré (<em>In Praise of Slow</em>, 2004) e Jenny Odell (<em>How to Do Nothing</em>, 2019) ocupam o lado mais prático do mesmo debate.</p>
 
   <h3>2. Atenção e presença</h3>
-  <p>Jon Kabat-Zinn formulou mindfulness como prestar atenção de modo intencional, no momento presente e sem julgamento. É a atitude que o manifesto pede à mesa, sem exigir meditação formal. Josef Pieper, em <em>Leisure, the Basis of Culture</em> (1948), defende o lazer como receptividade e não como descanso para produzir mais.</p>
+  <p>Jon Kabat-Zinn formulou mindfulness como prestar atenção de modo intencional, no momento presente e sem julgamento. É a atitude que esta sugestão pede à mesa, sem exigir meditação formal. Josef Pieper, em <em>Leisure, the Basis of Culture</em> (1948), defende o lazer como receptividade e não como descanso para produzir mais.</p>
   <p>As artes oferecem modelos de tempo "sem trama" que carrega sentido. John Cage, em <em>4′33″</em> (1952), trata o silêncio como escuta do que já está ali. Andrei Tarkovski fala em "esculpir o tempo" no cinema. Yasujirō Ozu pontua seus filmes com planos de transição de paisagens e objetos. Eles são parentes diretos da nossa "barriga": momentos em que nada avança e tudo se assenta.</p>
 
   <h3>3. O jogo como espaço à parte</h3>
@@ -208,12 +224,12 @@
     <li><strong>Ten Candles</strong> (Stephen Dewey, 2015): finitude ritual, com velas apagadas a cada cena até o escuro.</li>
     <li><strong>Alice Is Missing</strong> (Spenser Starke, 2020): jogo silencioso, jogado por mensagens de texto.</li>
   </ul>
-  <p>O manifesto não parte do zero. O que ele acrescenta é nomear uma estética e oferecer princípios que funcionem também sobre sistemas pensados para o ritmo rápido.</p>
+  <p>A ideia não parte do zero. O que ela acrescenta é nomear uma estética e oferecer princípios que funcionem também sobre sistemas pensados para o ritmo rápido.</p>
 </section>
 
 <section id="axiomas">
-  <h2>Os nove axiomas</h2>
-  <p><strong>Nove princípios resumem a postura: cada um nasce de um conceito do wabi-sabi e termina numa ação possível à mesa.</strong></p>
+  <h2>Nove ideias-guia</h2>
+  <p><strong>Nove ideias resumem a postura: cada um nasce de um conceito do wabi-sabi e termina numa ação possível à mesa.</strong></p>
 
   <div class="axiom">
     <h3>1. O imperfeito é matéria-prima, não defeito</h3>
@@ -252,7 +268,7 @@
   </div>
   <div class="axiom">
     <h3>8. O suficiente é suficiente</h3>
-    <p>O <em>wabi</em> é a beleza de pouco. Menos regras, menos opções, menos fichas. Cada acréscimo disputa a atenção que o manifesto quer proteger.</p>
+    <p>O <em>wabi</em> é a beleza de pouco. Menos regras, menos opções, menos fichas. Cada acréscimo disputa a atenção que esta proposta quer proteger.</p>
     <p class="mesa"><strong>À mesa:</strong> na dúvida entre somar e tirar, tire.</p>
   </div>
   <div class="axiom">
@@ -294,56 +310,58 @@
 </section>
 
 <section id="riscos">
-  <h2>Riscos e tensões</h2>
+  <h2>Cuidados</h2>
   <p><strong>O maior risco é confundir contemplação com demora vazia, ou calma com performance de calma.</strong> Quatro armadilhas merecem atenção.</p>
   <ul>
     <li><strong>Tédio.</strong> A diferença entre pausa e vazio é a textura: silêncio com detalhe sensorial e intenção ressoa, silêncio sem nada para olhar cansa. Se a mesa perde o fio, o sinal de <em>ma</em> também serve para pedir movimento.</li>
-    <li><strong>Imperfeição fabricada.</strong> Há um paradoxo em planejar o espontâneo. O manifesto não pede que o mestre erre de propósito, e sim que acolha o que de fato acontecer.</li>
+    <li><strong>Imperfeição fabricada.</strong> Há um paradoxo em planejar o espontâneo. Ninguém pede que o mestre erre de propósito, e sim que acolha o que de fato acontecer.</li>
     <li><strong>Esteticismo e apropriação.</strong> Wabi-sabi virou rótulo decorativo no Ocidente. Vale citar a origem, evitar o tom de receita e tratar o conceito com a mesma modesta atenção que ele pede.</li>
     <li><strong>Mesas diferentes.</strong> Nem todo grupo quer isso, e tudo bem. Sessões curtas, jogadores ansiosos por ação e vidas corridas pedem calibragem, não dogma.</li>
   </ul>
   <h3>Perguntas para um piloto</h3>
-  <p>Sugestão: teste o manifesto numa one-shot e, ao fim, converse sobre estas perguntas.</p>
+  <p>Sugestão: teste a ideia numa one-shot e, ao fim, converse sobre estas perguntas.</p>
   <ol>
     <li>Qual foi o momento mais memorável da sessão, e ele era de ação ou de respiro?</li>
     <li>Houve algum silêncio que pesou bem? E algum que pesou mal?</li>
     <li>O que ficou mais fácil de lembrar do que costuma ficar?</li>
     <li>Alguém se sentiu pressionado a ficar calmo ou a performar contemplação?</li>
-    <li>Qual axioma ajudou mais e qual atrapalhou?</li>
+    <li>Qual ideia-guia ajudou mais e qual atrapalhou?</li>
   </ol>
 </section>
 
 <section id="referencias" class="refs">
-  <h2>Referências e leituras</h2>
-  <p class="note">Leituras de apoio. Confira edição e página antes de citar publicamente.</p>
+  <h2>Para ler mais</h2>
+  <p class="note">Leituras de apoio. Os links da Amazon são de afiliado. Confira edição e página antes de citar publicamente.</p>
   <h3>Wabi-sabi e estética japonesa</h3>
   <ul>
-    <li>Koren, Leonard. <em>Wabi-Sabi: for Artists, Designers, Poets &amp; Philosophers</em>, 1994.</li>
-    <li>Okakura Kakuzō. <em>O Livro do Chá</em>, 1906.</li>
-    <li>Tanizaki Jun'ichirō. <em>Em Louvor da Sombra</em>, 1933.</li>
+    <li><strong>Leitura principal:</strong> Kempton, Beth. <a href="https://www.amazon.com.br/dp/8546501556?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>Wabi Sabi</em></a> (Editora BestSeller, 2018).</li>
+    <li>Koren, Leonard. <a href="https://www.amazon.com.br/dp/8555911036?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>Wabi-Sabi para artistas, designers, poetas e filósofos</em></a> (original de 1994).</li>
+    <li>Okakura Kakuzō. <a href="https://www.amazon.com.br/dp/8574481408?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>O Livro do Chá</em></a>, 1906.</li>
+    <li>Tanizaki Jun'ichirō. <a href="https://www.amazon.com.br/dp/858285059X?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>Em Louvor da Sombra</em></a>, 1933.</li>
     <li>Kenkō. <em>Tsurezuregusa</em> ("Ensaios sobre o ócio"), século XIV.</li>
     <li>Ichi-go ichi-e: <a href="https://en.wikipedia.org/wiki/Ichi-go_ichi-e" rel="noopener">verbete</a> com as referências a Rikyū, Yamanoue Sōji e Ii Naosuke.</li>
   </ul>
   <h3>Aceleração, atenção e lentidão</h3>
   <ul>
-    <li>Rosa, Hartmut. <em>Social Acceleration</em> (2005) e <em>Ressonância</em> (2016).</li>
-    <li>Han, Byung-Chul. <em>A Sociedade do Cansaço</em> (2010) e <em>O Aroma do Tempo</em> (2009).</li>
-    <li>Honoré, Carl. <em>In Praise of Slow</em>, 2004.</li>
-    <li>Odell, Jenny. <em>How to Do Nothing</em>, 2019.</li>
-    <li>Kabat-Zinn, Jon. <em>Wherever You Go, There You Are</em>, 1994.</li>
-    <li>Pieper, Josef. <em>Leisure, the Basis of Culture</em>, 1948.</li>
-    <li>Cage, John. <em>4′33″</em>, 1952. Tarkovski, Andrei. <em>Esculpir o Tempo</em>, 1986.</li>
+    <li>Rosa, Hartmut. <a href="https://www.amazon.com.br/dp/8539307812?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>Aceleração</em></a> (2005) e <a href="https://www.amazon.com.br/dp/1509519912?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>Resonance</em></a> (2016, edição em inglês).</li>
+    <li>Han, Byung-Chul. <a href="https://www.amazon.com.br/dp/8532649963?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>A Sociedade do Cansaço</em></a> (2010) e <a href="https://www.amazon.com.br/dp/9896415870?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>O Aroma do Tempo</em></a> (2009, edição portuguesa).</li>
+    <li>Honoré, Carl. <a href="https://www.amazon.com.br/dp/8501114499?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>Devagar</em></a> (<em>In Praise of Slow</em>, 2004).</li>
+    <li>Odell, Jenny. <a href="https://www.amazon.com.br/dp/1612198554?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>How to Do Nothing</em></a>, 2019 (em inglês).</li>
+    <li>Kabat-Zinn, Jon. <a href="https://www.amazon.com.br/dp/B0844WQMPT?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>Aonde quer que você vá, é você que está lá</em></a> (1994).</li>
+    <li>Pieper, Josef. <a href="https://www.amazon.com.br/dp/1586172565?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>Leisure, the Basis of Culture</em></a>, 1948 (em inglês).</li>
+    <li>Cage, John. <em>4′33″</em>, 1952. Tarkovski, Andrei. <a href="https://www.amazon.com.br/dp/6555540524?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>Esculpir o Tempo</em></a>, 1986.</li>
   </ul>
   <h3>Jogo e RPG</h3>
   <ul>
-    <li>Huizinga, Johan. <em>Homo Ludens</em>, 1938.</li>
-    <li>Csikszentmihalyi, Mihaly. <em>Flow</em>, 1990.</li>
+    <li>Huizinga, Johan. <a href="https://www.amazon.com.br/dp/8527311577?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>Homo Ludens</em></a>, 1938.</li>
+    <li>Csikszentmihalyi, Mihaly. <a href="https://www.amazon.com.br/dp/8547001131?tag=dadoscriticos-20" rel="noopener sponsored" target="_blank"><em>Flow</em></a> (1990).</li>
     <li>Baker, Vincent. Princípio de Lumpley (textos no blog <em>Lumpley Games</em>, anos 2000).</li>
     <li>Dragon, Jay. <em>Wanderhome</em>, 2021. <a href="https://possumcreekgames.itch.io/wanderhome" rel="noopener">Página oficial</a>.</li>
     <li>Alder, Avery. <em>The Quiet Year</em>, 2013.</li>
     <li>Dewey, Stephen. <em>Ten Candles</em>, 2015.</li>
     <li>Starke, Spenser. <em>Alice Is Missing</em>, 2020.</li>
   </ul>
+  <p class="disclosure">Como Associado da Amazon, o canal Dados Críticos recebe uma comissão por compras qualificadas, sem custo extra para você.</p>
 </section>
 
 <div class="presence" id="presence" aria-live="polite"></div>
@@ -355,7 +373,7 @@
 </section>
 
 <div class="bowls" aria-hidden="true"><span style="background:#f1eee9"></span><span style="background:#e6ddd1"></span><span style="background:#d9ccbd"></span><span style="background:#c4b2a0"></span><span style="background:#9c8472"></span><span style="background:#3d4a35"></span><span style="background:#a04e28"></span><span style="background:#432a29"></span></div>
-<footer>Dados Críticos · feito com atenção, não com pressa.</footer>
+<footer><a href="https://linktr.ee/dadoscriticos" rel="noopener" target="_blank"><img class="logo" src="assets/logo-dados-criticos.png" alt="Dados Críticos" width="44" height="44"></a>Dados Críticos · feito com atenção, não com pressa.<br><a href="https://linktr.ee/dadoscriticos" rel="noopener" target="_blank">linktr.ee/dadoscriticos</a></footer>
 
 </main>
 
