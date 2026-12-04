@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPG Manual: um jeito de jogar | Manifesto</title>
+<meta name="description" content="Um convite para jogar RPG de mesa com atenção, silêncio e imperfeição. Nove axiomas inspirados no wabi-sabi.">
+<meta property="og:title" content="RPG Manual: um jeito de jogar">
+<meta property="og:description" content="Jogue devagar. Jogue imperfeito. Jogue presente.">
+<meta property="og:type" content="article">
+<style>
+  /* Paleta wabi-sabi: papel washi, tinta sumi, ferrugem, musgo, argila e ouro de kintsugi */
+  :root {
+    --paper: #ece5d6;
+    --ink: #2e2a25;
+    --muted: #6f675c;
+    --line: #d0c5ae;
+    --accent: #8e4f33;
+    --moss: #5a664a;
+    --gold: #a78447;
+    --soft: #e1d8c3;
+    --grain: .5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #1f1c18;
+      --ink: #e6dccb;
+      --muted: #a2988a;
+      --line: #3b352d;
+      --accent: #d3946b;
+      --moss: #a3ae8c;
+      --gold: #c4a165;
+      --soft: #292520;
+      --grain: .35;
+    }
+  }
+  * { box-sizing: border-box; }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    opacity: var(--grain);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .32 0 0 0 0 .24 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .enso { width: 46px; height: 46px; color: var(--accent); opacity: .85; display: block; margin-bottom: 1.1rem; }
+  .gold-line { height: 1px; border: 0; margin: 2rem 0 0; background: linear-gradient(90deg, transparent 0, var(--gold) 12%, transparent 13%, transparent 30%, var(--gold) 31%, var(--gold) 58%, transparent 59%, transparent 71%, var(--gold) 72%, transparent 100%); opacity: .75; }
+  .subtitle { color: var(--moss); letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; margin: -.4rem 0 1.2rem; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    font-size: 1.125rem;
+    line-height: 1.75;
+  }
+  main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.25rem 5rem; }
+  header { margin-bottom: 3rem; }
+  .kicker { color: var(--muted); font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 1rem; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 1rem; font-weight: 600; }
+  .lede { color: var(--muted); font-style: italic; margin: 0; }
+  h2 { font-size: 1.5rem; margin: 3.5rem 0 1rem; font-weight: 600; line-height: 1.3; }
+  h3 { font-size: 1.15rem; margin: 2.2rem 0 .5rem; font-weight: 600; }
+  p { margin: 0 0 1.1rem; }
+  ul, ol { padding-left: 1.3rem; margin: 0 0 1.2rem; }
+  li { margin-bottom: .5rem; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  strong { font-weight: 600; }
+  .toc { border-top: 1px solid var(--line); border-bottom: 0; padding: 1rem 0; margin: 2rem 0 0; font-size: .95rem; }
+  h2 { color: var(--ink); }
+  h3 { color: var(--moss); }
+  .axiom { border-left-color: var(--gold); }
+  th { color: var(--moss); }
+  ::selection { background: var(--soft); color: var(--ink); }
+  .toc ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+  .toc li { margin: 0; }
+  .toc a { color: var(--muted); text-decoration: none; }
+  .toc a:hover, .toc a:focus-visible { color: var(--accent); text-decoration: underline; }
+  .axiom { border-left: 2px solid var(--line); padding-left: 1.1rem; margin: 2rem 0; }
+  .axiom h3 { margin-top: 0; }
+  .axiom p:last-child { margin-bottom: 0; }
+  .mesa { color: var(--muted); }
+  .mesa strong { color: var(--accent); }
+  blockquote { margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--soft); border-radius: 4px; }
+  .table-wrap { overflow-x: auto; margin: 1.2rem 0 1.5rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; line-height: 1.5; }
+  th, td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+  .refs li { margin-bottom: .35rem; font-size: 1rem; }
+  .refs .note { color: var(--muted); font-size: .95rem; }
+  .presence { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .95rem; min-height: 2rem; }
+  .presence span { color: var(--accent); font-weight: 600; }
+  .comments { margin-top: 2rem; }
+  .comments h2 { margin-top: 0; }
+  .comments-note { color: var(--muted); font-style: italic; font-size: .95rem; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; text-align: center; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <svg class="enso" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <path d="M47 11.5 C38 5.5 22.5 6.5 14.5 16.5 C7 26.5 8.5 43 19.5 50.5 C30 57.5 46.5 56.5 54 45.5 C58.5 39 59 31 56.5 24" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M47 11.5 C39.5 7 28 7.2 20 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+  </svg>
+  <p class="kicker">Dados Críticos · Manifesto</p>
+  <h1>RPG Manual</h1>
+  <p class="subtitle">um jeito de jogar</p>
+  <p class="lede">Jogue devagar. Jogue imperfeito. Jogue presente.</p>
+  <nav class="toc" aria-label="Seções">
+    <ul>
+      <li><a href="#preambulo">Preâmbulo</a></li>
+      <li><a href="#fundamentos">Fundamentos</a></li>
+      <li><a href="#referencial">Referencial teórico</a></li>
+      <li><a href="#axiomas">Os nove axiomas</a></li>
+      <li><a href="#mesa">Da teoria à mesa</a></li>
+      <li><a href="#riscos">Riscos e tensões</a></li>
+      <li><a href="#referencias">Referências</a></li>
+      <li><a href="#comentarios">Comentários</a></li>
+    </ul>
+  </nav>
+  <hr class="gold-line" style="margin-top:0">
+</header>
+
+<section id="preambulo">
+  <h2>Preâmbulo</h2>
+  <p><strong>Este manifesto propõe jogar RPG de mesa como quem serve chá: com atenção, sem pressa e aceitando que nada sai perfeito.</strong> Ele usa o wabi-sabi, a sensibilidade japonesa que enxerga beleza no imperfeito, no impermanente e no incompleto, como lente para repensar o ritmo da mesa.</p>
+  <p>A maior parte do design de RPG trata o tempo como recurso escasso. Corta a cena que não avança, apressa o que não é combate e chama de "barriga" o momento em que nada acontece. É uma resposta razoável a sessões curtas e vidas cheias. Mas também espelha o mundo de fora, onde tudo precisa render, e o jogo vira mais um lugar de desempenho.</p>
+  <p>O convite aqui é o contrário: tratar o silêncio, a espera e o cotidiano como parte do jogo, não como intervalo entre as partes boas. É algo próximo de mindfulness, sem o peso de uma técnica: atenção ao que acontece agora, na mesa e na ficção.</p>
+  <h3>Por que “Manual”</h3>
+  <p><strong>“Manual” aqui é o oposto de piloto automático: fazer com as mãos, com intenção, devagar.</strong> O nome diz o jeito de jogar sem depender de um termo estrangeiro, e o wabi-sabi continua como fonte de inspiração. Também não sugere que outros jeitos de jogar sejam “automáticos” ou piores: é só um convite a jogar com mais atenção.</p>
+
+  <h3>O que este manifesto não é</h3>
+  <ul>
+    <li><strong>Não é um sistema de regras.</strong> É uma postura que cabe sobre qualquer sistema, de um jogo narrativo leve a um de masmorras.</li>
+    <li><strong>Não pede tédio.</strong> Pausa tem forma e propósito. Vazio sem intenção é só demora.</li>
+    <li><strong>Não é contra ação, combate ou emoção.</strong> O silêncio dá peso à ação, assim como o intervalo dá forma à música.</li>
+    <li><strong>Não é obrigação.</strong> É um convite. Quem não quiser aceitar, joga como sempre jogou.</li>
+  </ul>
+</section>
+
+<section id="fundamentos">
+  <h2>Fundamentos: o que é wabi-sabi</h2>
+  <p><strong>Wabi-sabi é uma sensibilidade estética e existencial japonesa que encontra beleza no que é imperfeito, impermanente e incompleto.</strong> Foi assim que Leonard Koren a resumiu em 1994, no livro que a apresentou ao público ocidental. Ele mesmo nota que quase ninguém, no Japão, consegue defini-la em palavras.</p>
+  <p>Os dois termos têm origens distintas. <em>Wabi</em> aponta para a solidão e a carência, que a cultura do chá transformou em virtude: a simplicidade modesta, o prazer de pouco. <em>Sabi</em> remete ao que envelhece e se desgasta, a pátina que só o tempo dá. Os dois ganharam corpo na cerimônia do chá e no zen, com mestres como Sen no Rikyū (século XVI). Koren lista como traços materiais a irregularidade, a intimidade, a modéstia, a simplicidade e os sinais de processos naturais.</p>
+  <h3>Conceitos irmãos</h3>
+  <p>O wabi-sabi vive cercado de ideias vizinhas. Cada uma delas já sugere uma prática de mesa.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Conceito</th><th>Ideia central</th><th>Na mesa</th></tr></thead>
+    <tbody>
+      <tr><td>Wabi (侘)</td><td>A beleza da simplicidade e da falta</td><td>Poucas regras, poucos recursos, personagens com pouco</td></tr>
+      <tr><td>Sabi (寂)</td><td>A beleza que o tempo deixa</td><td>Itens, lugares e personagens que envelhecem e carregam marcas</td></tr>
+      <tr><td>Mono no aware (物の哀れ)</td><td>Comoção suave diante da impermanência das coisas</td><td>Despedidas, fim de estação, o último dia num lugar</td></tr>
+      <tr><td>Ma (間)</td><td>O intervalo, o vazio que dá forma</td><td>Pausa, silêncio e respiro como parte da cena</td></tr>
+      <tr><td>Ichi-go ichi-e (一期一会)</td><td>"Uma vez, um encontro": este momento não se repete</td><td>Cada sessão é única; presença vale mais que cobertura de enredo</td></tr>
+      <tr><td>Kintsugi (金継ぎ)</td><td>Consertar cerâmica quebrada com laca e ouro, deixando a fratura à mostra</td><td>Dano e cicatriz como história, não só como penalidade</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>O <em>ichi-go ichi-e</em> vem da tradição do chá de Rikyū, registrada por seu discípulo Yamanoue Sōji, e a forma de quatro caracteres que usamos hoje se fixou no século XIX, com Ii Naosuke. O <em>mono no aware</em> foi formulado pelo estudioso Motoori Norinaga, no século XVIII.</p>
+  <p>Uma ressalva: o wabi-sabi resiste a definições e tem raízes religiosas e culturais que este texto não esgota. Aqui ele é usado como lente de design, não como doutrina.</p>
+</section>
+
+<section id="referencial">
+  <h2>Referencial teórico</h2>
+  <p><strong>A proposta se apoia em quatro frentes: a crítica da aceleração, a prática da atenção, a teoria do jogo e os antecedentes no design de RPG.</strong> As pontes entre esses autores e o RPG são interpretação deste manifesto, não afirmações deles.</p>
+
+  <h3>1. A aceleração e o que ela custa</h3>
+  <p>O sociólogo alemão Hartmut Rosa descreve três acelerações que se alimentam: a técnica (transporte, comunicação, produção), a da mudança social e a do ritmo de vida. O paradoxo é que a tecnologia deveria nos dar tempo livre e, ainda assim, o tempo parece escorrer mais rápido. Em <em>Ressonância</em> (2016), ele propõe o contrapeso: uma relação com o mundo em que algo nos toca e nos responde. Ressonância não se produz sob demanda e precisa de tempo. Para o RPG, a pergunta é simples: a mesa é um dos poucos lugares em que um grupo ainda pode dar esse tempo uns aos outros.</p>
+  <p>O filósofo Byung-Chul Han chega a um diagnóstico próximo em <em>A Sociedade do Cansaço</em> (2010): vivemos sob o imperativo do desempenho e nos exploramos a nós mesmos. Em <em>O Aroma do Tempo</em>, ele defende a demora como forma de contemplação. Carl Honoré (<em>In Praise of Slow</em>, 2004) e Jenny Odell (<em>How to Do Nothing</em>, 2019) ocupam o lado mais prático do mesmo debate.</p>
+
+  <h3>2. Atenção e presença</h3>
+  <p>Jon Kabat-Zinn formulou mindfulness como prestar atenção de modo intencional, no momento presente e sem julgamento. É a atitude que o manifesto pede à mesa, sem exigir meditação formal. Josef Pieper, em <em>Leisure, the Basis of Culture</em> (1948), defende o lazer como receptividade e não como descanso para produzir mais.</p>
+  <p>As artes oferecem modelos de tempo "sem trama" que carrega sentido. John Cage, em <em>4′33″</em> (1952), trata o silêncio como escuta do que já está ali. Andrei Tarkovski fala em "esculpir o tempo" no cinema. Yasujirō Ozu pontua seus filmes com planos de transição de paisagens e objetos. Eles são parentes diretos da nossa "barriga": momentos em que nada avança e tudo se assenta.</p>
+
+  <h3>3. O jogo como espaço à parte</h3>
+  <p>Johan Huizinga (<em>Homo Ludens</em>, 1938) descreve o jogo como uma esfera com tempo e espaço próprios, ideia que ficou conhecida como círculo mágico. Se o jogo já está fora do tempo ordinário, ele pode ter um ritmo que não obedeça ao de fora.</p>
+  <p>Haverá quem pense em <em>flow</em>, de Mihaly Csikszentmihalyi: o equilíbrio entre desafio e habilidade. O flow costuma pedir ritmo e estimulação constantes. O wabi-sabi propõe outra qualidade de atenção, mais receptiva do que desafiada. As duas podem coexistir numa mesma sessão.</p>
+  <p>Por fim, o chamado Princípio de Lumpley, de Vincent Baker, define o sistema de um RPG como o meio pelo qual o grupo concorda sobre o que acontece na ficção. Disso se tira uma consequência prática: pausa e silêncio ganham legitimidade quando o grupo os acorda, mesmo sem uma regra escrita.</p>
+
+  <h3>4. Antecedentes no design de RPG</h3>
+  <ul>
+    <li><strong>Wanderhome</strong> (Jay Dragon, 2021): jogo pastoral sem dados e sem violência como saída, em que as estações mudam e os personagens viajam. Usa o motor <em>No Dice, No Masters</em>, de Avery Alder.</li>
+    <li><strong>The Quiet Year</strong> (Avery Alder, 2013): jogo de comunidade e mapa que limita a conversa estratégica e acompanha a passagem do ano.</li>
+    <li><strong>Ten Candles</strong> (Stephen Dewey, 2015): finitude ritual, com velas apagadas a cada cena até o escuro.</li>
+    <li><strong>Alice Is Missing</strong> (Spenser Starke, 2020): jogo silencioso, jogado por mensagens de texto.</li>
+  </ul>
+  <p>O manifesto não parte do zero. O que ele acrescenta é nomear uma estética e oferecer princípios que funcionem também sobre sistemas pensados para o ritmo rápido.</p>
+</section>
+
+<section id="axiomas">
+  <h2>Os nove axiomas</h2>
+  <p><strong>Nove princípios resumem a postura: cada um nasce de um conceito do wabi-sabi e termina numa ação possível à mesa.</strong></p>
+
+  <div class="axiom">
+    <h3>1. O imperfeito é matéria-prima, não defeito</h3>
+    <p>Erro de regra, nome esquecido, dado que cai no chão: tudo isso é a textura da sessão. Quando o jogo for corrigível sem custo, corrige-se. Quando puder virar história, vira.</p>
+    <p class="mesa"><strong>À mesa:</strong> antes de desfazer um deslize, pergunte se ele pode entrar na ficção.</p>
+  </div>
+  <div class="axiom">
+    <h3>2. O silêncio é um ato de jogo</h3>
+    <p>O <em>ma</em> é o intervalo que dá forma. Uma pausa depois de uma cena forte não é falha de ritmo: é o momento em que a cena assenta.</p>
+    <p class="mesa"><strong>À mesa:</strong> depois de um momento marcante, espere alguns segundos antes de falar. Quem conduz não preenche o vazio.</p>
+  </div>
+  <div class="axiom">
+    <h3>3. A lentidão é escolha, não falta</h3>
+    <p>Ritmo não é virtude a ser maximizada. Cada cena dura o que precisa. A "barriga" deixa de ser defeito a eliminar e vira cena de respiro, com função própria.</p>
+    <p class="mesa"><strong>À mesa:</strong> planeje menos cenas por sessão e deixe cada uma ter espaço.</p>
+  </div>
+  <div class="axiom">
+    <h3>4. Cada sessão acontece uma única vez</h3>
+    <p>O <em>ichi-go ichi-e</em> lembra que este encontro, com estas pessoas, não volta. Presença vale mais que cobertura de enredo.</p>
+    <p class="mesa"><strong>À mesa:</strong> abra e feche a sessão com um gesto simples, e deixe sobrar enredo não jogado sem culpa.</p>
+  </div>
+  <div class="axiom">
+    <h3>5. A atenção é a moeda do jogo</h3>
+    <p>No lugar de acelerar, aprofundar: um detalhe por vez, com os cinco sentidos. Atenção dividida empobrece a cena para todos.</p>
+    <p class="mesa"><strong>À mesa:</strong> telas guardadas e uma descrição sensorial por cena (som, cheiro, luz, textura).</p>
+  </div>
+  <div class="axiom">
+    <h3>6. O pequeno merece cena</h3>
+    <p>O cotidiano é o lugar do <em>mono no aware</em>: acender uma fogueira, remendar uma capa, esperar a chuva passar. Nem toda cena precisa decidir algo, e nem toda ação precisa de um teste.</p>
+    <p class="mesa"><strong>À mesa:</strong> inclua ao menos uma cena sem conflito por sessão e resolva-a sem dados.</p>
+  </div>
+  <div class="axiom">
+    <h3>7. Tudo passa, e por isso tem peso</h3>
+    <p>O <em>sabi</em> é a beleza do que envelhece. Itens se desgastam, lugares mudam, personagens carregam marcas. Quando algo quebra, o <em>kintsugi</em> sugere reparar e mostrar o reparo, em vez de apagar ou substituir.</p>
+    <p class="mesa"><strong>À mesa:</strong> dê a itens e personagens marcas de uso que contam história. Uma cicatriz reparada vale mais que uma peça nova.</p>
+  </div>
+  <div class="axiom">
+    <h3>8. O suficiente é suficiente</h3>
+    <p>O <em>wabi</em> é a beleza de pouco. Menos regras, menos opções, menos fichas. Cada acréscimo disputa a atenção que o manifesto quer proteger.</p>
+    <p class="mesa"><strong>À mesa:</strong> na dúvida entre somar e tirar, tire.</p>
+  </div>
+  <div class="axiom">
+    <h3>9. A contemplação é convite, nunca obrigação</h3>
+    <p>Silêncio imposto vira constrangimento. A mesa combina o ritmo em conjunto, e qualquer pessoa pode pedir mais movimento ou mais pausa.</p>
+    <p class="mesa"><strong>À mesa:</strong> combine o tom na sessão zero e mantenha um sinal simples para pedir pausa ou ritmo.</p>
+  </div>
+</section>
+
+<section id="mesa">
+  <h2>Da teoria à mesa</h2>
+  <p><strong>As práticas abaixo são sugestões leves, pensadas como uma camada sobre qualquer sistema.</strong> Escolha duas ou três e teste. Números e tempos são pontos de partida, não regras.</p>
+
+  <h3>Abrir a sessão</h3>
+  <ul>
+    <li><strong>Ritual de chegada:</strong> um minuto de silêncio ou uma bebida compartilhada antes de começar. Marca a passagem do tempo comum para o tempo do jogo.</li>
+    <li><strong>Uma pergunta de presença:</strong> cada pessoa responde com uma frase como chegou à mesa hoje, sem precisar explicar.</li>
+    <li><strong>Telas guardadas</strong> durante as cenas, com pausas combinadas para consulta.</li>
+  </ul>
+  <h3>Durante as cenas</h3>
+  <ul>
+    <li><strong>Cena de respiro:</strong> ao menos uma por sessão, sem conflito e sem dados. Cada pessoa descreve um detalhe sensorial do momento.</li>
+    <li><strong>Pausa de assentamento:</strong> depois de uma cena forte, alguns segundos de silêncio antes da próxima fala.</li>
+    <li><strong>Sinal de <em>ma</em>:</strong> qualquer pessoa pode pedir uma pausa com um gesto ou uma palavra combinada. Pedir movimento também vale.</li>
+    <li><strong>Rolar menos:</strong> quando não há risco ou dilema, narre e siga. O dado fica para o que importa.</li>
+  </ul>
+  <h3>Marcas do tempo</h3>
+  <ul>
+    <li><strong>Desgaste:</strong> ao fim de cada sessão, um item importante ganha uma marca de uso descrita em uma frase.</li>
+    <li><strong>Reparo visível:</strong> quando algo quebra e é consertado, o reparo fica registrado e vira parte do item.</li>
+    <li><strong>Memória do lugar:</strong> ao voltar a um local, descreva o que o tempo mudou nele.</li>
+  </ul>
+  <h3>Fechar a sessão</h3>
+  <ul>
+    <li><strong>Última imagem:</strong> cada pessoa descreve, em uma frase, o que o personagem vê ou faz quando a cena se apaga.</li>
+    <li><strong>Agradecimento breve:</strong> um gesto simples pelo encontro, que não se repete igual.</li>
+    <li><strong>Sem culpa pelo que ficou de fora:</strong> o enredo não jogado espera ou se transforma.</li>
+  </ul>
+</section>
+
+<section id="riscos">
+  <h2>Riscos e tensões</h2>
+  <p><strong>O maior risco é confundir contemplação com demora vazia, ou calma com performance de calma.</strong> Quatro armadilhas merecem atenção.</p>
+  <ul>
+    <li><strong>Tédio.</strong> A diferença entre pausa e vazio é a textura: silêncio com detalhe sensorial e intenção ressoa, silêncio sem nada para olhar cansa. Se a mesa perde o fio, o sinal de <em>ma</em> também serve para pedir movimento.</li>
+    <li><strong>Imperfeição fabricada.</strong> Há um paradoxo em planejar o espontâneo. O manifesto não pede que o mestre erre de propósito, e sim que acolha o que de fato acontecer.</li>
+    <li><strong>Esteticismo e apropriação.</strong> Wabi-sabi virou rótulo decorativo no Ocidente. Vale citar a origem, evitar o tom de receita e tratar o conceito com a mesma modesta atenção que ele pede.</li>
+    <li><strong>Mesas diferentes.</strong> Nem todo grupo quer isso, e tudo bem. Sessões curtas, jogadores ansiosos por ação e vidas corridas pedem calibragem, não dogma.</li>
+  </ul>
+  <h3>Perguntas para um piloto</h3>
+  <p>Sugestão: teste o manifesto numa one-shot e, ao fim, converse sobre estas perguntas.</p>
+  <ol>
+    <li>Qual foi o momento mais memorável da sessão, e ele era de ação ou de respiro?</li>
+    <li>Houve algum silêncio que pesou bem? E algum que pesou mal?</li>
+    <li>O que ficou mais fácil de lembrar do que costuma ficar?</li>
+    <li>Alguém se sentiu pressionado a ficar calmo ou a performar contemplação?</li>
+    <li>Qual axioma ajudou mais e qual atrapalhou?</li>
+  </ol>
+</section>
+
+<section id="referencias" class="refs">
+  <h2>Referências e leituras</h2>
+  <p class="note">Leituras de apoio. Confira edição e página antes de citar publicamente.</p>
+  <h3>Wabi-sabi e estética japonesa</h3>
+  <ul>
+    <li>Koren, Leonard. <em>Wabi-Sabi: for Artists, Designers, Poets &amp; Philosophers</em>, 1994.</li>
+    <li>Okakura Kakuzō. <em>O Livro do Chá</em>, 1906.</li>
+    <li>Tanizaki Jun'ichirō. <em>Em Louvor da Sombra</em>, 1933.</li>
+    <li>Kenkō. <em>Tsurezuregusa</em> ("Ensaios sobre o ócio"), século XIV.</li>
+    <li>Ichi-go ichi-e: <a href="https://en.wikipedia.org/wiki/Ichi-go_ichi-e" rel="noopener">verbete</a> com as referências a Rikyū, Yamanoue Sōji e Ii Naosuke.</li>
+  </ul>
+  <h3>Aceleração, atenção e lentidão</h3>
+  <ul>
+    <li>Rosa, Hartmut. <em>Social Acceleration</em> (2005) e <em>Ressonância</em> (2016).</li>
+    <li>Han, Byung-Chul. <em>A Sociedade do Cansaço</em> (2010) e <em>O Aroma do Tempo</em> (2009).</li>
+    <li>Honoré, Carl. <em>In Praise of Slow</em>, 2004.</li>
+    <li>Odell, Jenny. <em>How to Do Nothing</em>, 2019.</li>
+    <li>Kabat-Zinn, Jon. <em>Wherever You Go, There You Are</em>, 1994.</li>
+    <li>Pieper, Josef. <em>Leisure, the Basis of Culture</em>, 1948.</li>
+    <li>Cage, John. <em>4′33″</em>, 1952. Tarkovski, Andrei. <em>Esculpir o Tempo</em>, 1986.</li>
+  </ul>
+  <h3>Jogo e RPG</h3>
+  <ul>
+    <li>Huizinga, Johan. <em>Homo Ludens</em>, 1938.</li>
+    <li>Csikszentmihalyi, Mihaly. <em>Flow</em>, 1990.</li>
+    <li>Baker, Vincent. Princípio de Lumpley (textos no blog <em>Lumpley Games</em>, anos 2000).</li>
+    <li>Dragon, Jay. <em>Wanderhome</em>, 2021. <a href="https://possumcreekgames.itch.io/wanderhome" rel="noopener">Página oficial</a>.</li>
+    <li>Alder, Avery. <em>The Quiet Year</em>, 2013.</li>
+    <li>Dewey, Stephen. <em>Ten Candles</em>, 2015.</li>
+    <li>Starke, Spenser. <em>Alice Is Missing</em>, 2020.</li>
+  </ul>
+</section>
+
+<div class="presence" id="presence" aria-live="polite"></div>
+
+<section class="comments" id="comentarios">
+  <h2>Comentários e reações</h2>
+  <p class="comments-note">Reaja ou comente com sua conta do GitHub. Tudo fica registrado nas Discussions do repositório.</p>
+  <div id="giscus-slot"></div>
+</section>
+
+<footer>Dados Críticos · feito com atenção, não com pressa.</footer>
+
+</main>
+
+<script>
+/* ---------- CONFIGURAÇÃO ----------
+   Preencha depois de criar as contas (veja as instruções no chat):
+   - goatcounterCode: o código do seu site no GoatCounter (a parte antes de .goatcounter.com).
+   - giscus.repoId e giscus.categoryId: gerados em https://giscus.app depois de configurar o repositório.
+   Enquanto estiverem vazios, a página mostra o texto normalmente e avisa que o recurso está em preparo. */
+var CONFIG = {
+  goatcounterCode: "dadoscriticos",
+  giscus: {
+    repo: "Dados-Criticos/manifesto-rpg",
+    repoId: "R_kgDOWGN8nA",
+    category: "Announcements",
+    categoryId: "DIC_kwDOWGN8nM4DMnbp"
+  }
+};
+
+/* ---------- Contador (GoatCounter) ---------- */
+(function () {
+  var code = CONFIG.goatcounterCode;
+  var box = document.getElementById("presence");
+  if (!code) { box.hidden = true; return; }
+
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count");
+  document.head.appendChild(s);
+
+  function show() {
+    var path = location.pathname;
+    fetch("https://" + code + ".goatcounter.com/counter/" + encodeURIComponent(path) + ".json")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var n = d && d.count ? d.count : "";
+        if (!n) { box.hidden = true; return; }
+        box.innerHTML = "Já passaram por aqui <span>" + n + "</span> " + (n === "1" ? "pessoa" : "pessoas") + ".";
+      })
+      .catch(function () { box.hidden = true; });
+  }
+  /* espera o registro da própria visita antes de ler o total */
+  s.onload = function () { setTimeout(show, 1200); };
+  s.onerror = function () { box.hidden = true; };
+})();
+
+/* ---------- Comentários e reações (giscus) ---------- */
+(function () {
+  var g = CONFIG.giscus;
+  var slot = document.getElementById("giscus-slot");
+  if (!g.repoId || !g.categoryId) {
+    slot.innerHTML = '<p class="comments-note">Os comentários estão sendo preparados e aparecem aqui em breve.</p>';
+    return;
+  }
+  var s = document.createElement("script");
+  s.src = "https://giscus.app/client.js";
+  s.async = true;
+  s.crossOrigin = "anonymous";
+  var attrs = {
+    "data-repo": g.repo,
+    "data-repo-id": g.repoId,
+    "data-category": g.category,
+    "data-category-id": g.categoryId,
+    "data-mapping": "pathname",
+    "data-strict": "0",
+    "data-reactions-enabled": "1",
+    "data-emit-metadata": "0",
+    "data-input-position": "top",
+    "data-theme": "preferred_color_scheme",
+    "data-lang": "pt",
+    "data-loading": "lazy"
+  };
+  Object.keys(attrs).forEach(function (k) { s.setAttribute(k, attrs[k]); });
+  slot.appendChild(s);
+})();
+</script>
+</body>
+</html>
