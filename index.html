@@ -59,9 +59,11 @@
   .principal { border:1px solid var(--line); border-left:4px solid var(--accent); background:var(--card); padding:.9rem 1.1rem; border-radius:6px; margin:1.1rem 0; }
   .principal .tag { font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:0 0 .3rem; }
   .principal p { margin:.3rem 0; }
+  .wip { border:1px dashed var(--sand); border-radius:6px; padding:.7rem 1rem; margin:1.2rem 0 0; font-size:.95rem; color:var(--muted); }
+  .wip strong { color:var(--ink); }
   .disclosure { color:var(--muted); font-size:.85rem; margin-top:1rem; }
   footer .logo { width:44px; height:auto; display:block; margin:0 auto .6rem; opacity:.9; }
-  .enso { width: 64px; height: 64px; margin-bottom:0; color: var(--accent); opacity: .85; display: block; }
+  .enso { width: 52px; height: 52px; margin-bottom:1.1rem; color: var(--accent); opacity: .85; display: block; }
   .gold-line { height: 1px; border: 0; margin: 2rem 0 0; background: linear-gradient(90deg, transparent 0, var(--gold) 12%, transparent 13%, transparent 30%, var(--gold) 31%, var(--gold) 58%, transparent 59%, transparent 71%, var(--gold) 72%, transparent 100%); opacity: .75; }
   .subtitle { color: var(--moss); letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; margin: -.4rem 0 1.2rem; }
   html { scroll-behavior: smooth; }
@@ -74,7 +76,7 @@
     font-size: 1.125rem;
     line-height: 1.75;
   }
-  main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.25rem 5rem; }
+  main { max-width: clamp(40rem, 62vw, 50rem); margin: 0 auto; padding: 4rem 1.25rem 5rem; }
   header { margin-bottom: 3rem; }
   .kicker { color: var(--muted); font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 1rem; }
   h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 1rem; font-weight: 600; }
@@ -129,8 +131,8 @@
   .side { display:none; }
   .totop { position:fixed; right:1rem; bottom:1rem; width:2.6rem; height:2.6rem; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--accent); font-size:1.2rem; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .25s; z-index:20; }
   .totop.show { opacity:1; pointer-events:auto; }
-  @media (min-width: 1180px) {
-    .side { display:block; position:fixed; top:6rem; left:max(1.5rem, calc(50% - 40rem)); width:13rem; font-size:.92rem; }
+  @media (min-width: 1280px) {
+    .side { display:block; position:fixed; top:6rem; left:max(1.5rem, calc(50% - min(31vw, 25rem) - 15rem)); width:13rem; font-size:.92rem; }
     .side p { margin:0 0 .6rem; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
     .side ul { list-style:none; margin:0; padding:0; border-left:1px solid var(--line); }
     .side li { margin:0; }
@@ -149,18 +151,16 @@
 <main>
 
 <header>
-  <div class="brand">
-  <svg class="enso" viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M44.2 11.6 L55.2 18.3 L54.6 45.6 L32.4 58.9 L9.2 46.1 L9.6 18.4 L32.1 5.6 L38.4 8.9" stroke-width="3.4"/>
-    <g stroke-width="1.7" opacity=".7"><path d="M32 19.6 L45.6 42 L18.8 41.6 Z"/><path d="M32 19.6 L32.1 5.9"/><path d="M32 19.6 L9.8 18.6"/><path d="M32 19.6 L54.8 18.6"/><path d="M45.6 42 L54.8 45.4"/><path d="M45.6 42 L54.8 18.8"/><path d="M45.6 42 L32.4 58.5"/><path d="M18.8 41.6 L9.4 45.8"/><path d="M18.8 41.6 L32.4 58.5"/><path d="M18.8 41.6 L9.8 18.8"/></g>
+  <svg class="enso" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <path d="M47 11.5 C38 5.5 22.5 6.5 14.5 16.5 C7 26.5 8.5 43 19.5 50.5 C30 57.5 46.5 56.5 54 45.5 C58.5 39 59 31 56.5 24" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M47 11.5 C39.5 7 28 7.2 20 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
   </svg>
-  <a href="https://linktr.ee/dadoscriticos" rel="noopener" target="_blank" aria-label="Dados Críticos no Linktree"><img src="assets/logo-dados-criticos.png" alt="Logo do canal Dados Críticos" width="64" height="63"></a>
-  </div>
   <p class="kicker">Dados Críticos · uma abordagem para o RPG de mesa</p>
   <h1>RPG Manual</h1>
   <p class="subtitle">um jeito de jogar</p>
   <p class="lede">Jogue devagar. Jogue imperfeito. Jogue presente.</p>
   <p class="links">Um convite do canal <a href="https://linktr.ee/dadoscriticos" rel="noopener" target="_blank">Dados Críticos</a> · <a href="https://linktr.ee/dadoscriticos" rel="noopener" target="_blank">linktr.ee/dadoscriticos</a></p>
+  <p class="wip"><strong>Texto em construção.</strong> Esta abordagem ainda está sendo pensada, testada e revisada. Críticas e sugestões nos comentários são bem-vindas.</p>
   <nav class="toc" aria-label="Seções">
     <ul>
       <li><a href="#preambulo">Preâmbulo</a></li><li><a href="#axiomas">Nove axiomas</a></li><li><a href="#fundamentos">Fundamentos</a></li><li><a href="#referencial">De onde vem a ideia</a></li><li><a href="#mesa">Da teoria para a mesa</a></li><li><a href="#riscos">Cuidados</a></li><li><a href="#referencias">Para ler mais</a></li><li><a href="#comentarios">Comentários</a></li>
@@ -287,7 +287,7 @@
     <li><strong>Tales from the Loop</strong> (Nils Hintze e Simon Stålenhag, Free League, 2017): crianças numa Suécia alternativa dos anos 1980 investigam mistérios ligados a um acelerador de partículas. Escola, família e amizades pesam tanto quanto o mistério, e o cotidiano ganha cena própria.</li>
     <li><strong>Legend in the Mist</strong> (Son of Oak, 2025): fantasia “rústica” sobre gente comum de vilarejo que sai em jornada, com clima de história contada perto da fogueira. Os personagens são descritos por palavras, não por números.</li>
     <li><strong>Mappa Mundi</strong> (Three Sails Studios, 2025): jogo de exploração e ecologia, sem combate, num mundo que se recupera de uma catástrofe ambiental. Observar e conhecer o lugar é o centro da aventura.</li>
-    <li><strong>Fractal RPG</strong> (Dados Críticos): sistema narrativo e flexível do próprio canal, pensado para se adaptar a qualquer mundo.</li>
+    <li><strong>Fractal RPG</strong> (Igor Teuri, do Dados Críticos, e Walter Licínio): sistema narrativo e flexível, pensado para se adaptar a qualquer mundo.</li>
   </ul>
   <p>A ideia não parte do zero. O que ela acrescenta é nomear uma estética e oferecer princípios que funcionem também sobre sistemas pensados para o ritmo rápido.</p>
 </section>
@@ -377,7 +377,7 @@
     <li>Hintze, Nils; Stålenhag, Simon. <em>Tales from the Loop</em>, Free League, 2017. <a href="https://en.wikipedia.org/wiki/Tales_from_the_Loop_(role-playing_game)" rel="noopener" target="_blank">Sobre o jogo</a>.</li>
     <li>Son of Oak (Amít Moshe e equipe). <em>Legend in the Mist</em>, 2025. <a href="https://sonofoak.com/pages/legend-in-the-mist" rel="noopener" target="_blank">Página oficial</a>.</li>
     <li>Three Sails Studios. <em>Mappa Mundi: An Exploration + Ecology RPG</em>, 2025. <a href="https://three-sails-studios.itch.io/mappamundirpg" rel="noopener" target="_blank">Página oficial</a>.</li>
-    <li>Dados Críticos. <em>Fractal RPG</em>. <a href="https://linktr.ee/dadoscriticos" rel="noopener" target="_blank">Links do canal</a>.</li>
+    <li>Teuri, Igor; Licínio, Walter. <em>Fractal RPG</em> (Dados Críticos). <a href="https://linktr.ee/dadoscriticos" rel="noopener" target="_blank">Links do canal</a>.</li>
     <li><strong>OSR</strong> (<em>Old School Renaissance</em>): movimento que surgiu nos anos 2000 retomando o jeito de jogar das primeiras edições de D&amp;D, com decisões dos jogadores e arbitragem do mestre acima das regras escritas.</li>
     <li><strong>Oil Fantasy</strong>: estilo de jogo brasileiro, nascido no podcast <em>Café com Dungeon</em> (Regra da Casa) a partir do trabalho de Rafael Balbi com a comunidade. Põe a descrição e a experiência sensorial do personagem no centro do jogo. <a href="https://oilfantasy.blogspot.com/2023/07/aquarela-03-o-que-e-oil-fantasy-ate.html" rel="noopener" target="_blank">O que é Oil Fantasy</a>.</li>
   </ul>
