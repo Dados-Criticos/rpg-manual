@@ -9,6 +9,15 @@
 <meta property="og:title" content="RPG Manual: um jeito de jogar">
 <meta property="og:description" content="Jogue devagar. Jogue imperfeito. Jogue presente.">
 <meta property="og:type" content="article">
+<script>
+/* Passa para https assim que o certificado do domínio estiver pronto (só redireciona se o https responder). */
+(function(){
+  if (location.protocol !== "http:" || location.hostname !== "rpgmanual.dadoscriticos.com.br") return;
+  fetch("https://" + location.host + "/assets/favicon.png?t=" + Date.now(), { mode: "no-cors", cache: "no-store" })
+    .then(function(){ location.replace("https://" + location.host + location.pathname + location.search + location.hash); })
+    .catch(function(){});
+})();
+</script>
 <script>(function(){var t="light";try{t=localStorage.getItem("rpgmanual-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})();</script>
 <style>
   /* Paleta wabi-sabi (referências enviadas): off-white, areia, taupe, verde-floresta, terracota, marrom e sálvia */
