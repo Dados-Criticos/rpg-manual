@@ -367,7 +367,8 @@ var CONFIG = {
   document.head.appendChild(s);
 
   function show() {
-    var path = location.pathname;
+    /* o GoatCounter registra o caminho sem a barra final */
+    var path = location.pathname.replace(/\/+$/, "") || "/";
     fetch("https://" + code + ".goatcounter.com/counter/" + encodeURIComponent(path) + ".json")
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
